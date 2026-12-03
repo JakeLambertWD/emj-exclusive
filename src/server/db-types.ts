@@ -22,13 +22,7 @@ export interface StaffTable {
   created_at: CreatedAt;
 }
 
-export type ProductCategory =
-  | "Dining"
-  | "Events"
-  | "Experiences"
-  | "Luxury Goods"
-  | "Travel"
-  | "Wellness";
+export type ProductCategory = "Dining" | "Events" | "Experiences" | "Luxury Goods" | "Travel" | "Wellness";
 
 export type DealStatus = "pending" | "completed" | "cancelled";
 

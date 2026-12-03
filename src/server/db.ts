@@ -16,8 +16,7 @@ const pool =
     max: 10,
   });
 
-export const db =
-  globalForDb.db ?? new Kysely<Database>({ dialect: new PostgresDialect({ pool }) });
+export const db = globalForDb.db ?? new Kysely<Database>({ dialect: new PostgresDialect({ pool }) });
 
 if (process.env.NODE_ENV !== "production") {
   globalForDb.pgPool = pool;

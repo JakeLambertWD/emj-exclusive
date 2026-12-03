@@ -10,9 +10,7 @@ type CustomerTablePaginationProps = {
   totalCount: number;
 };
 
-
 export function CustomerTablePagination({ page, pageSize, totalCount }: CustomerTablePaginationProps) {
-  // While the next page loads, the current one stays on screen and isPending is true
   const { updateSearchParams: updateUrl, isPending } = useUpdateSearchParams();
 
   const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
@@ -22,7 +20,6 @@ export function CustomerTablePagination({ page, pageSize, totalCount }: Customer
   return (
     <Group justify="space-between" align="center" mt="md" gap="md">
       <Group gap="xs" align="center">
-        {/* aria-live announces the new range to screen reader users after each change */}
         <Text size="sm" c="dimmed" aria-live="polite">
           Showing {firstShown}–{lastShown} of {totalCount} customers
         </Text>
@@ -35,7 +32,6 @@ export function CustomerTablePagination({ page, pageSize, totalCount }: Customer
           size="xs"
           value={String(pageSize)}
           data={PAGE_SIZES.map(String)}
-          // A new page size starts again at page 1, so the user isn't left past the end
           onChange={(event) => updateUrl({ pageSize: event.currentTarget.value, page: "1" })}
           styles={{ root: { display: "flex", alignItems: "center", gap: 8 }, label: { whiteSpace: "nowrap" } }}
         />

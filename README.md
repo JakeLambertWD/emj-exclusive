@@ -54,6 +54,10 @@ npm test
 
 Not covered by automated tests: React components and browser behaviour (URL updates, loading, empty and error states, keyboard use). I checked these by hand in Chrome.
 
+## Formatting
+
+Install the recommended Prettier VS Code extension to format TypeScript files on save. You can also run `npm run format` to format `src/`, or `npm run format:check` to check it.
+
 ## Versions
 
 - Node.js 24 (`node:24-alpine`), declared in `package.json` `engines`
@@ -113,7 +117,6 @@ The limitation is that there's no client cache: going back to an earlier page re
   - the URL schema already accepts and validates `q` (trimmed, capped at 100 characters)
   - the condition would go in the shared [`matchingCustomers`](src/server/customers/matching-customers.ts) query, so the table, its count and the stats would stay consistent automatically
   - plan: `full_name ILIKE $1 OR email ILIKE $1 OR company ILIKE $1` with `%term%`, escaping `%`, `_` and `\` so they match literally, plus a labelled, debounced (300 ms) input that writes `q` to the URL and resets to page 1
-- **Index migration.** Plan: add `migrations/04_indexes.sql`, mounted into `/docker-entrypoint-initdb.d` after the supplied scripts so their files stay unchanged, containing the two partial indexes in the performance notes above.
 - **Customer detail view** (optional): not attempted.
 
 ## Behaviour notes

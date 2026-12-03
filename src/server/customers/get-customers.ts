@@ -34,7 +34,14 @@ export type CustomerPage = {
 
 export type CustomerQuery = Pagination & Sort & Filters;
 
-export async function getCustomers({ page, pageSize, sort, dir, category, staffId }: CustomerQuery): Promise<CustomerPage> {
+export async function getCustomers({
+  page,
+  pageSize,
+  sort,
+  dir,
+  category,
+  staffId,
+}: CustomerQuery): Promise<CustomerPage> {
   // Count first, so a page past the end (e.g. ?page=99) can be moved back to the last real page
   const totalCount = await countCustomers({ category, staffId });
   const lastPage = Math.max(1, Math.ceil(totalCount / pageSize));
@@ -64,7 +71,14 @@ const SORT_COLUMNS = {
   lastDeal: sql`ld.created_at`,
 } as const;
 
-async function getCustomerRows({ page, pageSize, sort, dir, category, staffId }: CustomerQuery): Promise<CustomerRow[]> {
+async function getCustomerRows({
+  page,
+  pageSize,
+  sort,
+  dir,
+  category,
+  staffId,
+}: CustomerQuery): Promise<CustomerRow[]> {
   return (
     db
       // Step 0: only the customers that match the filters (all of them when none are selected)
@@ -126,9 +140,9 @@ async function getCustomerRows({ page, pageSize, sort, dir, category, staffId }:
           .select([
             "cs.customer_id",
             // Build a JSON list of { id, name }, sorted by name; staff are identified by id
-            sql<StaffMember[]>`json_agg(json_build_object('id', s.id, 'name', s.full_name) ORDER BY s.full_name, s.id)`.as(
-              "staff",
-            ),
+            sql<
+              StaffMember[]
+            >`json_agg(json_build_object('id', s.id, 'name', s.full_name) ORDER BY s.full_name, s.id)`.as("staff"),
           ])
           .groupBy("cs.customer_id"),
       )

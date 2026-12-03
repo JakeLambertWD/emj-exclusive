@@ -13,14 +13,13 @@ import {
   TableTr,
   Text,
 } from "@mantine/core";
+import { EmptyValue } from "../../common/EmptyValue";
 import { CustomerTableEmpty } from "./CustomerTableEmpty";
 import { CustomerTablePagination } from "./CustomerTablePagination";
-import { EmptyValue } from "../../common/EmptyValue";
 import { SortableTh } from "./SortableTh";
 import { StaffList } from "./StaffList";
 
 export async function CustomerTable({ searchParams }: { searchParams: Promise<SearchParams> }) {
-  // Validated, typed values; anything invalid in the URL has already fallen back to its default
   const { page: requestedPage, pageSize, sort, dir, category, staffId, q } = parseCustomerParams(await searchParams);
   const { customers, totalCount, page } = await getCustomers({
     page: requestedPage,
@@ -31,7 +30,6 @@ export async function CustomerTable({ searchParams }: { searchParams: Promise<Se
     staffId,
   });
 
-  // Nothing came back: show why instead of an empty table
   if (totalCount === 0) {
     return <CustomerTableEmpty hasFilters={category !== null || staffId !== null || q !== ""} />;
   }

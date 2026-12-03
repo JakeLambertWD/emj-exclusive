@@ -1,12 +1,20 @@
-import { Group, Skeleton, Stack, Table, TableScrollContainer, TableTbody, TableTd, TableTh, TableThead, TableTr } from "@mantine/core";
+import {
+  Group,
+  Skeleton,
+  Stack,
+  Table,
+  TableScrollContainer,
+  TableTbody,
+  TableTd,
+  TableTh,
+  TableThead,
+  TableTr,
+} from "@mantine/core";
 
-// How many placeholder rows to show while the table loads
 const SKELETON_ROWS = 8;
 
-// The table's eight columns, so the placeholder has the same shape as the real table
 const COLUMN_COUNT = 8;
 
-/** Shown while the table streams in. Same layout as CustomerTable, so nothing jumps when it arrives. */
 export function CustomerTableSkeleton() {
   return (
     <Stack gap="md" aria-busy="true" aria-label="Loading customers">

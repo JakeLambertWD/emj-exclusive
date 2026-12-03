@@ -5,7 +5,6 @@ import type { SearchParams } from "@/utils/pagination";
 import { SimpleGrid } from "@mantine/core";
 import { StatCard } from "./StatCard";
 
-// The five summary figures. They cover every matching customer, not just the current page
 export async function StatCards({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const { category, staffId } = parseCustomerParams(await searchParams);
   const stats = await getDashboardStats({ category, staffId });

@@ -37,9 +37,27 @@ describe("getCustomers", () => {
     await insertDeal({ customerId, value: "100.00", category: "Travel", createdAt: "2026-01-01T00:00:00Z" });
     await insertDeal({ customerId, value: "200.00", category: "Travel", createdAt: "2026-02-01T00:00:00Z" });
     // Newer, bigger and in another category, but not completed, so none of these may count
-    await insertDeal({ customerId, value: "900.00", status: "pending", category: "Wellness", createdAt: "2026-06-01T00:00:00Z" });
-    await insertDeal({ customerId, value: "50.00", status: "cancelled", category: "Wellness", createdAt: "2026-07-01T00:00:00Z" });
-    await insertDeal({ customerId, value: "75.00", status: "pending", category: "Wellness", createdAt: "2026-08-01T00:00:00Z" });
+    await insertDeal({
+      customerId,
+      value: "900.00",
+      status: "pending",
+      category: "Wellness",
+      createdAt: "2026-06-01T00:00:00Z",
+    });
+    await insertDeal({
+      customerId,
+      value: "50.00",
+      status: "cancelled",
+      category: "Wellness",
+      createdAt: "2026-07-01T00:00:00Z",
+    });
+    await insertDeal({
+      customerId,
+      value: "75.00",
+      status: "pending",
+      category: "Wellness",
+      createdAt: "2026-08-01T00:00:00Z",
+    });
 
     const customer = await getCustomer(customerId);
 

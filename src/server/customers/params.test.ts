@@ -35,7 +35,15 @@ describe("parseCustomerParams", () => {
       pageSize: "50",
     });
 
-    expect(params).toEqual({ q: "wong", category: "Travel", staffId: 7, sort: "spend", dir: "desc", page: 3, pageSize: 50 });
+    expect(params).toEqual({
+      q: "wong",
+      category: "Travel",
+      staffId: 7,
+      sort: "spend",
+      dir: "desc",
+      page: 3,
+      pageSize: 50,
+    });
   });
 
   it("uses the first value when a param repeats", () => {
